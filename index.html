@@ -164,6 +164,10 @@ function drawObstacle(o){
   ctx.restore();
 }
 function drawScene(){
+  ctx.clearRect(0,0,W,H);
+  const sky=ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#141b3d'); sky.addColorStop(0.6,'#232c5c'); sky.addColorStop(1,'#2e3560');
+  ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
   ctx.save();
   if(shake>0){ ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake); shake*=0.85; }
   // stars
