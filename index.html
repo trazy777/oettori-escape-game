@@ -7,17 +7,26 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { background:#0b1026; color:#fff; font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
-         display:flex; flex-direction:column; align-items:center; min-height:100vh; padding:16px; }
+         display:flex; flex-direction:column; align-items:center; min-height:100dvh; padding:16px; overflow-x:hidden; }
   h1 { font-size:28px; margin:8px 0 4px; }
-  p.sub { color:#aab; margin-bottom:12px; font-size:14px; }
-  #wrap { position:relative; width:min(960px,100%); }
-  canvas { width:100%; display:block; background:linear-gradient(#141b3d,#232c5c 60%,#2e3560);
+  p.sub { color:#aab; margin-bottom:12px; font-size:14px; text-align:center; }
+  #wrap { position:relative; width:min(960px,100%,calc((100dvh - 210px)*960/420)); margin:0 auto; }
+  canvas { width:100%; height:auto; display:block; background:linear-gradient(#141b3d,#232c5c 60%,#2e3560);
            border-radius:16px; touch-action:none; }
   #hud { display:flex; gap:16px; justify-content:space-between; width:min(960px,100%);
          padding:10px 4px; font-weight:700; font-size:16px; }
   button { background:#7ee787; border:0; border-radius:999px; padding:12px 28px;
            font-size:17px; font-weight:800; cursor:pointer; margin-top:10px; }
   .keys { color:#889; font-size:13px; margin-top:10px; text-align:center; }
+  @media (max-width:640px) {
+    body { padding:8px; }
+    h1 { font-size:21px; margin:2px 0; }
+    p.sub, .keys { display:none; }
+    #hud { font-size:14px; padding:6px 2px; }
+    #wrap { width:min(100%,calc((100dvh - 150px)*960/420)); }
+    canvas { border-radius:10px; }
+    button { padding:10px 24px; font-size:16px; margin-top:8px; }
+  }
 </style>
 </head>
 <body>
